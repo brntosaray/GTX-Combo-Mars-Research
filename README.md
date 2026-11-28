@@ -7,6 +7,12 @@
 
 > **Status as of 17 November 2026:** Historical operator-reported fixes exist for DVB-T/T2 reception, Bluetooth/IR remote input and reported signal-quality display. Power-management issues remain unresolved. This project is **not an official GTMedia release**, an OTA package, or a universal repair kit.
 
+## Related upstream GTX development — 28 November 2026
+
+Captain and the openATV team deserve full credit for their native GTX Combo Linux 5.15.196 port, DVB/media integration and recovery/USB boot tools. Independent testing of Captain's build reported clean playback of channels that broke up on Mars; the earlier eMMC build also demonstrated SAT+terrestrial Quad PiP. These are useful comparison observations, not proof of a specific Mars root cause or a compatible Android driver replacement. See the [separate OpenATV field report](https://github.com/brntosaray/GTX-Combo-OpenATV-Research/blob/main/docs/CAPTAIN_OPENATV_R4_2026-11-28.md).
+
+The operator has elected to archive the Captain test track and resume Mars research. No new Mars flash or repair is claimed. Preserve the working satellite baseline; offline findings require review before receiver changes.
+
 ## Purpose
 
 Share technical observations from work on the **GTMedia GTX Combo** and make firmware regressions, known-good configuration identifiers, remote mappings and reproducible bug reports easier to review. **GT Combo and GTX Combo must not be assumed hardware/firmware equivalent.**
