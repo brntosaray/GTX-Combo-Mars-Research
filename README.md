@@ -5,13 +5,32 @@
 
 **Independent community documentation • GTMedia GTX Combo • Amlogic S905X3 • Android 9 / Mars firmware**
 
-> **Status as of 17 November 2026:** Historical operator-reported fixes exist for DVB-T/T2 reception, Bluetooth/IR remote input and reported signal-quality display. Power-management issues remain unresolved. This project is **not an official GTMedia release**, an OTA package, or a universal repair kit.
+> **Status as of 12 December 2026:** Core recording improvements have been operator-tested; other areas remain under investigation. This project is independent community research, not an official firmware release.
+
+## Mars progress update — 12 December 2026
+
+Independent receiver testing has confirmed progress on the core recording problem on the tested GTX Combo running Mars. Satellite and terrestrial recording were reported working after the R2 correction. Satellite timeshift recording was also observed to produce a growing recording file and restore normal operation on exit.
+
+| Area | Current evidence |
+| --- | --- |
+| Satellite and terrestrial recording | Operator-tested R2 correction; accepted as the stable recording reference |
+| Satellite timeshift recording | File growth and restoration of normal operation on exit observed |
+| Recording unavailable on certain services | Open; cause not established |
+| Timeshift playback and trick play | Full validation outstanding |
+| Blind scan, subtitle rendering and power management | Further investigation and validation required |
+| Internal SATA compatibility | Not established across drive models |
+
+These are results on a tested receiver, not a universal compatibility guarantee or an official firmware release. Experimental changes are not included in the stable claim.
+
+### Technical cooperation
+
+We welcome official technical cooperation with the Mars firmware engineering team to reproduce the remaining issues, validate tested corrections and evaluate possible integration into future official releases. Selected authorized fixes and sanitized test evidence can be shared through an agreed technical support channel.
 
 ## Related upstream GTX development — 28 November 2026
 
 Captain and the openATV team deserve full credit for their native GTX Combo Linux 5.15.196 port, DVB/media integration and recovery/USB boot tools. Independent testing of Captain's build reported clean playback of channels that broke up on Mars; the earlier eMMC build also demonstrated SAT+terrestrial Quad PiP. These are useful comparison observations, not proof of a specific Mars root cause or a compatible Android driver replacement. See the [separate OpenATV field report](https://github.com/brntosaray/GTX-Combo-OpenATV-Research/blob/main/docs/CAPTAIN_OPENATV_R4_2026-11-28.md).
 
-The operator has elected to archive the Captain test track and resume Mars research. No new Mars flash or repair is claimed. Preserve the working satellite baseline; offline findings require review before receiver changes.
+The operator has elected to archive the Captain test track and resume Mars research. At that historical checkpoint, no new Mars flash or repair was claimed. Preserve the working satellite baseline; offline findings require review before receiver changes.
 
 ## Purpose
 
@@ -35,7 +54,7 @@ See [firmware and version notes](docs/FIRMWARE_BASELINES.md), [DVB findings](doc
 
 ## Evidence levels
 
-This public upload is based on **earlier operator-provided conversations and a private project index**, not a newly connected receiver, a complete raw-log archive or a fresh firmware binary comparison. Dates and hashes are reproduced as reported and must be checked against original files before declaring a particular build universally compatible. [Evidence policy](docs/EVIDENCE_POLICY.md).
+The initial November public upload was based on **earlier operator-provided conversations and a private project index**, not a newly connected receiver, a complete raw-log archive or a fresh firmware binary comparison. Dates and hashes are reproduced as reported and must be checked against original files before declaring a particular build universally compatible. [Evidence policy](docs/EVIDENCE_POLICY.md).
 
 ## Publication and safety boundaries
 
