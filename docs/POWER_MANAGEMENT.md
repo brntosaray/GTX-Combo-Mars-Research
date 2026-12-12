@@ -1,6 +1,14 @@
 # Power-off, fan and front-panel indicator behavior
 
-**Status: OPEN / unresolved in the available historical evidence** (October 2026).
+**Status (12 December 2026): fan and front-panel behavior at power-off corrected on the tested receiver.** The original October 2026 notes below are kept for history.
+
+## Update — 2 December 2026
+
+- **Fan:** operator-tested correction; the fan stops at power-off and starts again at boot.
+- **Front panel:** operator-tested correction; the display goes dark at power-off (Wi-Fi indicator off) and the box wakes normally from the remote.
+- **Still to confirm:** the delayed shutdown timing has not been re-measured separately.
+
+## Original notes (October 2026)
 
 ## Operator-observed symptoms
 

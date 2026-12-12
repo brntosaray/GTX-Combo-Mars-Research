@@ -24,3 +24,10 @@ The GTX Combo combines satellite and terrestrial reception on a vendor Android M
 ## Boundaries
 
 No executable `insmod`, `rmmod`, firmware patch, DTB change or flash recipe is provided here. **Do not use another device's driver binaries** based on this report. Verify exact build compatibility and preserve working satellite functionality.
+
+## Update — 12 December 2026
+
+- A frontend driver rebuilt from source, using the open GTX Linux work by Captain / openATV as reference, now runs on normal boot on the tested receiver. Satellite, terrestrial, signal bar and subtitles work, and Picture-in-Picture works in both directions (terrestrial + satellite).
+- Satellite breakups seen on some transponders with the stock frontend were corrected (OPERATOR_REPORTED).
+- **Open regression:** blind scan with the source-built frontend finds far fewer services than the stock frontend, and can leave the tuner without signal until a reboot.
+- The stock frontend remains the known-good fallback. No driver binaries are published.

@@ -1,36 +1,40 @@
 # GTMedia GTX Combo — Mars (Android 9) Community Research
 
-**Community:** [Discussions](https://github.com/brntosaray/GTX-Combo-Mars-Research/discussions) · [Welcome topic (ready to publish)](docs/COMMUNITY_WELCOME.md) · [Issues](https://github.com/brntosaray/GTX-Combo-Mars-Research/issues)
-
+**Community:** [Discussions](https://github.com/brntosaray/GTX-Combo-Mars-Research/discussions) · [Welcome topic](docs/COMMUNITY_WELCOME.md) · [Issues](https://github.com/brntosaray/GTX-Combo-Mars-Research/issues)
 
 **Independent community documentation • GTMedia GTX Combo • Amlogic S905X3 • Android 9 / Mars firmware**
 
-> **Status as of 12 December 2026:** Core recording improvements have been operator-tested; other areas remain under investigation. This project is independent community research, not an official firmware release.
+> **Status as of 12 December 2026:** Active research. Most of the originally open Mars problems on the tested GTX Combo now have operator-tested corrections; blind scan and a few recording cases remain open. This is independent community research, not an official firmware release.
 
-## Mars progress update — 12 December 2026
+## Technical cooperation
 
-Independent receiver testing has confirmed progress on the core recording problem on the tested GTX Combo running Mars. Satellite and terrestrial recording were reported working after the R2 correction. Satellite timeshift recording was also observed to produce a growing recording file and restore normal operation on exit.
+We welcome technical cooperation with GTMedia and with the Mars firmware engineering team, to reproduce the remaining issues, validate the tested corrections and evaluate them for future official releases. Selected corrections and sanitized test evidence can be shared through an agreed technical channel. **This project does not sell anything and does not ask contributors for payment.**
 
-| Area | Current evidence |
-| --- | --- |
-| Satellite and terrestrial recording | Operator-tested R2 correction; accepted as the stable recording reference |
-| Satellite timeshift recording | File growth and restoration of normal operation on exit observed |
-| Recording unavailable on certain services | Open; cause not established |
-| Timeshift playback and trick play | Full validation outstanding |
-| Blind scan, subtitle rendering and power management | Further investigation and validation required |
-| Internal SATA compatibility | Not established across drive models |
+## Current status — 12 December 2026
 
-These are results on a tested receiver, not a universal compatibility guarantee or an official firmware release. Experimental changes are not included in the stable claim.
+All results below were observed on **one tested GTX Combo** running Mars 3.5.1 (GTC Mars build installed on GTX hardware). They are operator-tested results, not a universal compatibility guarantee.
 
-### Technical cooperation
+| Area | Current state | Evidence |
+| --- | --- | --- |
+| DVB-S/S2 satellite | Working; breakups seen on some transponders with the stock frontend were corrected | Operator-tested |
+| DVB-T/T2 terrestrial | Working | Operator-tested |
+| Frontend driver | A frontend rebuilt from source, using the open GTX Linux work (credit: Captain / openATV) as reference, runs on normal boot; satellite, terrestrial, signal bar and subtitles work | Operator-tested |
+| Picture-in-Picture (SAT + terrestrial) | Works in both directions (terrestrial main + satellite PiP, and the reverse) | Operator-tested |
+| Recording and timeshift | Satellite and terrestrial recording work; satellite timeshift file grows and normal operation returns on exit | Operator-tested |
+| Recording on certain services | Some services still refuse to record; cause not established | **Open** |
+| Raw recording of scrambled services | Experimental: record without descrambling when no key is present | **Under evaluation** |
+| Fan at power-off | Fan stops at power-off and starts again at boot | Operator-tested |
+| Front-panel display at power-off | Display goes dark at power-off; box wakes normally from the remote | Operator-tested |
+| LAN MAC address changing on each boot | Correction installed; long-term confirmation pending | **Validation pending** |
+| Blind scan | Works with the stock frontend; with the source-built frontend it finds far fewer services and can leave the tuner without signal until reboot | **Open regression** |
+| Timeshift trick play (FF/REW) | Not fully validated | **Open** |
+| Internal SATA | Read errors with several drives; works on external USB | **Not established** |
+| Bluetooth remote color keys, IR F1 key | Corrected | Historical operator report |
+| Other boards, GT Combo (GTC) | Not verified | **Not verified** |
 
-We welcome official technical cooperation with the Mars firmware engineering team to reproduce the remaining issues, validate tested corrections and evaluate possible integration into future official releases. Selected authorized fixes and sanitized test evidence can be shared through an agreed technical support channel.
+## Related upstream GTX development
 
-## Related upstream GTX development — 28 November 2026
-
-Captain and the openATV team deserve full credit for their native GTX Combo Linux 5.15.196 port, DVB/media integration and recovery/USB boot tools. Independent testing of Captain's build reported clean playback of channels that broke up on Mars; the earlier eMMC build also demonstrated SAT+terrestrial Quad PiP. These are useful comparison observations, not proof of a specific Mars root cause or a compatible Android driver replacement. See the [separate OpenATV field report](https://github.com/brntosaray/GTX-Combo-OpenATV-Research/blob/main/docs/CAPTAIN_OPENATV_R4_2026-11-28.md).
-
-The operator has elected to archive the Captain test track and resume Mars research. At that historical checkpoint, no new Mars flash or repair was claimed. Preserve the working satellite baseline; offline findings require review before receiver changes.
+Captain and the openATV team deserve full credit for their native GTX Combo Linux port, DVB/media integration and recovery/USB boot tools. Their open work is the main reference for the source-built frontend research on Mars. See the [OpenATV field report](https://github.com/brntosaray/GTX-Combo-OpenATV-Research/blob/main/docs/CAPTAIN_OPENATV_R4_2026-11-28.md).
 
 ## Purpose
 
@@ -38,30 +42,18 @@ Share technical observations from work on the **GTMedia GTX Combo** and make fir
 
 This public repository is **strictly separate** from the operator's private engineering workspace. It also deliberately does not combine Android Mars fixes with the separate [CoreELEC](https://github.com/brntosaray/GTX-Combo-CoreELEC-Research) and [OpenATV/Enigma2](https://github.com/brntosaray/GTX-Combo-OpenATV-Research) research.
 
-## Snapshot
-
-| Area | Observed or previously reported outcome | Status |
-| --- | --- | --- |
-| DVB-S/S2 | Working satellite baseline was preserved during Android FE investigation | Historical operator report |
-| DVB-T/T2 | Earlier module/configuration tests recovered terrestrial functionality; OTA 3.5.0 caused regressions needing investigation | Historical operator report |
-| Bluetooth remote | Corrected duplicate scan-code entries in device-specific keylayout; color keys restored | Historical operator report |
-| IR F1 | Analyzed IR key code and repaired device-tree mapping for the top TV V+ / F1 button | Historical operator report |
-| Quality indicator | Reported correction to signal quality display / SNR scaling in Mars 3.5.0 | Historical operator report |
-| Power off | Delayed shutdown, fan and front-panel indicators observed | **Open / not fully resolved** |
-| Other versions / boards | Compatibility not established | **Not verified** |
-
 See [firmware and version notes](docs/FIRMWARE_BASELINES.md), [DVB findings](docs/DVB_FRONTEND.md), [Bluetooth remote](docs/BLUETOOTH_REMOTE.md), [IR F1](docs/IR_F1_REMOTE.md), [signal indicator](docs/SIGNAL_QUALITY.md), [power management](docs/POWER_MANAGEMENT.md), and [help wanted](docs/HELP_WANTED.md).
 
 ## Evidence levels
 
-The initial November public upload was based on **earlier operator-provided conversations and a private project index**, not a newly connected receiver, a complete raw-log archive or a fresh firmware binary comparison. Dates and hashes are reproduced as reported and must be checked against original files before declaring a particular build universally compatible. [Evidence policy](docs/EVIDENCE_POLICY.md).
+The November documents were transcribed from earlier operator conversations. Since late November, results come from direct testing on the receiver. Each result keeps its evidence label; see the [evidence policy](docs/EVIDENCE_POLICY.md). Older statements are corrected with dated notes, not silently rewritten.
 
 ## Publication and safety boundaries
 
-- **Not distributed:** proprietary Android/Mars firmware, OTA files, extracted applications, kernel module binaries (`.ko`), DTB/DTBO/partition images, copyrighted firmware, private device logs, personal information or recovery packages.
+- **Not distributed:** proprietary Android/Mars firmware, OTA files, extracted applications, kernel module binaries (`.ko`), DTB/DTBO/partition images, private device logs, personal information or recovery packages.
 - An identifier or SHA-256 hash **does not** grant permission to redistribute a file.
-- There are **no runnable system-patching, bootloader, flash or driver-replacement scripts** in this initial public snapshot.
+- There are **no runnable system-patching, bootloader, flash or driver-replacement scripts** here.
 - Never apply build-mismatched FE / DTBO combinations or remove a functioning satellite frontend based on these notes.
-- Source patches and improvements should be reviewed against the exact board and firmware. **No project-wide redistribution license is assigned yet.**
+- **No project-wide redistribution license is assigned yet.**
 
 Independent research, unaffiliated with GTMedia. Contributions are welcome as sanitized observations, source-level analysis and maintainable fixes.

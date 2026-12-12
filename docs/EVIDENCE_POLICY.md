@@ -1,5 +1,7 @@
 # Evidence, confidence, and release policy
 
+**Correction, 12 December 2026:** since late November results come from direct testing on the operator's receiver, and are labeled as operator-tested in the README. The original note below describes the November publication only.
+
 **As of 2026-11-17:** No new receiver connection or binary inspection was performed during creation of this public repository. Current claims are transcribed from historical operator conversations and the operator's private project index. Full raw logs and original firmware artifacts have not been imported.
 
 Labels used here:
